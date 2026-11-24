@@ -11,6 +11,7 @@ import json
 import math
 from pathlib import Path
 import struct
+import shutil
 import subprocess
 import sys
 
@@ -28,7 +29,7 @@ console.log(JSON.stringify({
   parts: m.modelParts(m.DEFAULTS),
   materials: m.MATERIALS,
   coordinates: {browserAndGLB: '+X east, +Y up, +Z south; metres', blenderAndOBJ: '+X east, +Y north, +Z up; metres', STL: '+X east, +Y north, +Z up; millimetres'},
-  assumptions: ['All dimensions are inner clear dimensions.', 'Elevations are interpreted as interior views by default.', 'Door height is interpreted as 2.15 m; handwriting is ambiguous.', 'Wall thickness is assumed to be 0.20 m and extends outwards.', 'Floor slab thickness is an illustrative 0.12 m.', 'Window trim is schematic; openings retain their clear dimensions.', 'No ceiling, glass, door leaf, or hinge direction was specified.'],
+  assumptions: ['All dimensions are inner clear dimensions.', 'Exterior elevation layout confirmed by the user: south window west, south door east, east window south.', 'Door height is interpreted as 2.15 m; handwriting is ambiguous.', 'Wall thickness is assumed to be 0.20 m and extends outwards.', 'Floor slab thickness is an illustrative 0.12 m.', 'Window trim is schematic; openings retain their clear dimensions.', 'No ceiling, glass, door leaf, or hinge direction was specified.'],
   southElevationChainMetres: [1.2, 1.2, 1.8, 0.95, 2.05],
   source: 'User-provided hand sketch, 2026-11-24'
 }, null, 2));
@@ -196,4 +197,4 @@ if __name__ == '__main__':
     else:
         OUT.mkdir(parents=True, exist_ok=True)
         (OUT / 'model-spec.json').write_text(json.dumps(source_spec(), ensure_ascii=False, indent=2)+'\n')
-        subprocess.run(['/usr/bin/blender', '--background', '--python', str(Path(__file__).resolve()), '--', '--inside-blender'], check=True)
+        subprocess.run([shutil.which('blender') or '/Applications/Blender.app/Contents/MacOS/Blender', '--background', '--python', str(Path(__file__).resolve()), '--', '--inside-blender'], check=True)

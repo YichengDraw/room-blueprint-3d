@@ -9,7 +9,7 @@ export const DEFAULTS = Object.freeze({
   height: 3,
   thickness: 0.2,
   doorHeight: 2.15,
-  elevationView: 'interior',
+  elevationView: 'exterior',
 });
 
 export const MATERIALS = Object.freeze({

@@ -1,6 +1,6 @@
 /** Dimensioned architectural drawings. All geometry uses metres. */
 export function blueprintSVG(input = {}, view = 'all', theme = 'paper') {
-  const p = { width: 7.2, depth: 6, height: 3, thickness: 0.2, doorHeight: 2.15, elevationView: 'interior', ...input };
+  const p = { width: 7.2, depth: 6, height: 3, thickness: 0.2, doorHeight: 2.15, elevationView: 'exterior', ...input };
   for (const k of ['width','depth','height','thickness','doorHeight']) p[k] = Number(p[k]);
   const inside = p.elevationView !== 'exterior';
   const blue = theme === 'blueprint' || theme === 'blue';
@@ -135,7 +135,7 @@ export function blueprintSVG(input = {}, view = 'all', theme = 'paper') {
     add(text(80,1026,'建模依据与假设',20,'font-weight="650"'));
     add(text(80,1063,'01  根据原手绘图整理；7.20 × 6.00 m 暂按室内净尺寸理解。',16));
     add(text(80,1098,`02  * 门高笔迹暂按 ${f(p.doorHeight)} m；墙厚暂设 ${f(p.thickness)} m，可在网站调整。`,16));
-    add(text(80,1133,`03  原图未标明立面观察侧，本图按${inside?'室内':'室外'}正视；切换视角会镜像门窗位置。`,16));
+    add(text(80,1133,`03  默认按已确认的室外正视布局；当前为${inside?'镜像布局（室内正视）':'已确认布局（室外正视）'}。`,16));
     add(text(80,1168,'04  两窗均为 1.20 × 0.80 m，窗台高 1.00 m；门宽 0.95 m。',16));
     add(text(1150,1030,'尺寸校核',17,`font-weight="650" fill="${c.accent}"`));
     add(text(1150,1065,'南墙：1.20 + 1.20 + 1.80 + 0.95 + 2.05',15));

@@ -8,12 +8,12 @@ ROOT = Path(__file__).resolve().parents[1]
 bpy.ops.wm.open_mainfile(filepath=str(ROOT / 'downloads/room.blend'))
 scene = bpy.context.scene
 scene.render.engine = 'CYCLES'
-scene.cycles.samples = 128
-scene.cycles.use_denoising = False
+scene.cycles.samples = 16
+scene.cycles.use_denoising = True
 scene.cycles.max_bounces = 8
 scene.cycles.diffuse_bounces = 4
-scene.render.resolution_x = 1600
-scene.render.resolution_y = 1100
+scene.render.resolution_x = 1200
+scene.render.resolution_y = 825
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = 'PNG'
 scene.render.film_transparent = False
@@ -54,7 +54,7 @@ area_light('Preview_fill', (10,5,10), 350, 10, (.9,.95,1))
 cam_data = bpy.data.cameras.new('Preview_camera')
 camera = bpy.data.objects.new('Preview_camera', cam_data)
 scene.collection.objects.link(camera)
-camera.location = (-8,-10,14)
+camera.location = (15,-10,14)
 target = Vector((3.6,3,1.1))
 camera.rotation_euler = (target-camera.location).to_track_quat('-Z','Y').to_euler()
 cam_data.type = 'ORTHO'

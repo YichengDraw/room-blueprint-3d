@@ -5,7 +5,7 @@
     "height": 3,
     "thickness": 0.2,
     "doorHeight": 2.15,
-    "elevationView": "interior"
+    "elevationView": "exterior"
   },
   "dimensions": {
     "width": 7.2,
@@ -13,7 +13,7 @@
     "height": 3,
     "thickness": 0.2,
     "doorHeight": 2.15,
-    "elevationView": "interior",
+    "elevationView": "exterior",
     "floorThickness": 0.12,
     "windowWidth": 1.2,
     "windowHeight": 0.8,
@@ -21,24 +21,24 @@
     "doorWidth": 0.95,
     "southWindow": {
       "min": [
-        4.8,
+        1.2,
         1,
         0
       ],
       "max": [
-        6,
+        2.4,
         1.8,
         0.2
       ]
     },
     "southDoor": {
       "min": [
-        2.05,
+        4.2,
         0,
         0
       ],
       "max": [
-        3,
+        5.15,
         2.15,
         0.2
       ]
@@ -47,12 +47,12 @@
       "min": [
         7.2,
         1,
-        -4.8
+        -2.4
       ],
       "max": [
         7.4,
         1.8,
-        -3.6
+        -1.2
       ]
     },
     "floorArea": 43.2,
@@ -105,46 +105,16 @@
       ]
     },
     {
-      "name": "south_pier_before_door",
-      "group": "wall_south",
-      "material": "wall",
-      "position": [
-        0.925,
-        1.5,
-        0.1
-      ],
-      "size": [
-        2.25,
-        3,
-        0.2
-      ]
-    },
-    {
-      "name": "south_door_lintel",
-      "group": "wall_south",
-      "material": "wall",
-      "position": [
-        2.525,
-        2.575,
-        0.1
-      ],
-      "size": [
-        0.95,
-        0.85,
-        0.2
-      ]
-    },
-    {
       "name": "south_pier_before_window",
       "group": "wall_south",
       "material": "wall",
       "position": [
-        3.9,
+        0.5,
         1.5,
         0.1
       ],
       "size": [
-        1.8,
+        1.4,
         3,
         0.2
       ]
@@ -154,7 +124,7 @@
       "group": "wall_south",
       "material": "wall",
       "position": [
-        5.4,
+        1.8,
         0.5,
         0.1
       ],
@@ -169,7 +139,7 @@
       "group": "wall_south",
       "material": "wall",
       "position": [
-        5.4,
+        1.8,
         2.4,
         0.1
       ],
@@ -180,16 +150,46 @@
       ]
     },
     {
-      "name": "south_end_pier",
+      "name": "south_pier_before_door",
       "group": "wall_south",
       "material": "wall",
       "position": [
-        6.7,
+        3.3,
         1.5,
         0.1
       ],
       "size": [
-        1.4,
+        1.8,
+        3,
+        0.2
+      ]
+    },
+    {
+      "name": "south_door_lintel",
+      "group": "wall_south",
+      "material": "wall",
+      "position": [
+        4.675,
+        2.575,
+        0.1
+      ],
+      "size": [
+        0.95,
+        0.85,
+        0.2
+      ]
+    },
+    {
+      "name": "south_end_pier",
+      "group": "wall_south",
+      "material": "wall",
+      "position": [
+        6.275,
+        1.5,
+        0.1
+      ],
+      "size": [
+        2.25,
         3,
         0.2
       ]
@@ -201,12 +201,12 @@
       "position": [
         7.3,
         1.5,
-        -1.8
+        -0.6
       ],
       "size": [
         0.2,
         3,
-        3.6
+        1.2
       ]
     },
     {
@@ -216,7 +216,7 @@
       "position": [
         7.3,
         0.5,
-        -4.2
+        -1.8
       ],
       "size": [
         0.2,
@@ -231,7 +231,7 @@
       "position": [
         7.3,
         2.4,
-        -4.2
+        -1.8
       ],
       "size": [
         0.2,
@@ -246,12 +246,12 @@
       "position": [
         7.3,
         1.5,
-        -5.4
+        -4.2
       ],
       "size": [
         0.2,
         3,
-        1.2
+        3.6
       ]
     },
     {
@@ -259,7 +259,7 @@
       "group": "optional_frames",
       "material": "frame",
       "position": [
-        4.785,
+        1.185,
         1.4,
         -0.009
       ],
@@ -274,7 +274,7 @@
       "group": "optional_frames",
       "material": "frame",
       "position": [
-        6.015,
+        2.415,
         1.4,
         -0.009
       ],
@@ -289,7 +289,7 @@
       "group": "optional_frames",
       "material": "frame",
       "position": [
-        5.4,
+        1.8,
         0.985,
         -0.009
       ],
@@ -304,7 +304,7 @@
       "group": "optional_frames",
       "material": "frame",
       "position": [
-        5.4,
+        1.8,
         1.815,
         -0.009
       ],
@@ -321,7 +321,7 @@
       "position": [
         7.191,
         1.4,
-        -3.585
+        -1.185
       ],
       "size": [
         0.018,
@@ -336,7 +336,7 @@
       "position": [
         7.191,
         1.4,
-        -4.815
+        -2.415
       ],
       "size": [
         0.018,
@@ -351,7 +351,7 @@
       "position": [
         7.191,
         0.985,
-        -4.2
+        -1.8
       ],
       "size": [
         0.018,
@@ -366,7 +366,7 @@
       "position": [
         7.191,
         1.815,
-        -4.2
+        -1.8
       ],
       "size": [
         0.018,
@@ -399,7 +399,7 @@
   },
   "assumptions": [
     "All dimensions are inner clear dimensions.",
-    "Elevations are interpreted as interior views by default.",
+    "Exterior elevation layout confirmed by the user: south window west, south door east, east window south.",
     "Door height is interpreted as 2.15 m; handwriting is ambiguous.",
     "Wall thickness is assumed to be 0.20 m and extends outwards.",
     "Floor slab thickness is an illustrative 0.12 m.",
@@ -419,7 +419,7 @@
     "closedUnionVertices": 614,
     "closedUnionTriangles": 1236,
     "closedUnionNonmanifoldEdges": 0,
-    "solidVolumeCubicMetres": 21.36875006118995,
+    "solidVolumeCubicMetres": 21.368749958669913,
     "southChainSumMetres": 7.199999999999999,
     "outerBoundsMetresYUp": [
       [

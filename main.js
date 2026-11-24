@@ -195,7 +195,7 @@ function applySettings(){
   $('#validation-message').textContent='';
   params={...params,thickness:Math.round(thickness*1000)/1000,doorHeight:Math.round(doorHeight*1000)/1000,elevationView:$('#elevation-view').value};
   $('#door-height-label').textContent=params.doorHeight.toFixed(2);
-  $('#orientation-note').textContent=params.elevationView==='interior'?'南窗靠东南角，东窗靠东北角。墙厚向外延伸，保持室内净尺寸。':'南窗靠西南角，东窗靠东南角。墙厚向外延伸，保持室内净尺寸。';
+  $('#orientation-note').textContent=params.elevationView==='interior'?'镜像布局：南窗靠东南角，南门靠西侧，东窗靠东北角。墙厚向外延伸，保持室内净尺寸。':'南窗靠西南角，南门靠东侧，东窗靠东南角。墙厚向外延伸，保持室内净尺寸。';
   const changed=Object.keys(DEFAULTS).some(k=>params[k]!==DEFAULTS[k]);$('#settings-state').textContent=changed?'已更新 · 导出将使用当前设置':'当前为默认方案';
   rebuildRoom();updateDrawing();
 }
