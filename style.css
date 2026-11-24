@@ -9,3 +9,5 @@
 
 /* Legible secondary text while preserving the compact workspace. */
 @media(min-width:761px){.dimension-list dt{font-size:11px}.dimension-list dd{font-size:16px}.opening-item strong{font-size:11px}.opening-item p{font-size:11px}.micro-note,.settings-intro{font-size:10px}.input-row label,.select-label{font-size:11px}select{font-size:11px}.number-input input{font-size:12px}.download-card strong{font-size:12px}.download-card small{font-size:9px}.model-panel,.blueprint-panel{flex:1;min-height:600px}.settings-foot{font-size:9px}}
+
+.file-type.dxf{border-color:#b6c8cd;background:#e5eef0;color:#547c89}

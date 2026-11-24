@@ -65,6 +65,20 @@ python3 -m http.server 8080
 
 Three.js r170 及所需导出工具已随站点包含，不依赖运行时 CDN。其 MIT 许可证见 `vendor/LICENSE`。
 
+## DXF（CAD 原生格式）
+
+新增文件采用 AutoCAD 2010 DXF，模型空间 1:1，单位为毫米（INSUNITS=4）。与已确认的布局一致，保留原来的全部文件。
+
+- `blueprint.dxf`：完整平面及四面立面，原生可编辑尺寸标注，墙、窗、门、文字分层。
+- `blueprint-plan.dxf` 及 `blueprint-south/east/north/west.dxf`：五张独立图纸，几何按实际毫米尺寸。
+- `room-3d.dxf`：21 个原生 ACIS 3DSOLID 实体，按墙体、地板、窗边分层，可分别选取及编辑；X 东、Y 北、Z 上。
+- `room-mesh.dxf`：直接转换原 STL 的闭合 MESH，保留 614 个顶点和 1236 个三角面；X 东、Y 北、Z 上。
+- `room-dxf.zip`：以上 8 个 DXF 和 CAD 使用说明。完整方案 ZIP 也包含新增 DXF。
+
+DXF 采用已确认的默认方案（门高 2150 mm、墙厚 200 mm、地板厚 120 mm）；暂不随网页参数动态导出。图中文字采用英文 CAD 标签，避免跨软件中文字体缺失。PDF、PNG、SVG 的同一几何由完整二维 DXF 表达；GLB、OBJ、BLEND 的同一几何由三维实体 DXF 表达。DXF 不保留原来的 PBR 材质、渲染效果或 Blender 场景功能。
+
+重建：`python3 scripts/export_dxf.py`（依赖 ezdxf）。输出后重新读取 DXF，校验实体、尺寸、单位和闭合网格。
+
 ## 尺寸精度
 
 这是一份依据手稿的空间还原，未补充实测数据。门窗洞口与尺寸链已作几何校核，STL 已作闭合检查。若用于施工，应先核对内外视角、门高、墙厚及现场净尺寸。
