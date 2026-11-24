@@ -1,0 +1,441 @@
+{
+  "parameters": {
+    "width": 7.2,
+    "depth": 6,
+    "height": 3,
+    "thickness": 0.2,
+    "doorHeight": 2.15,
+    "elevationView": "interior"
+  },
+  "dimensions": {
+    "width": 7.2,
+    "depth": 6,
+    "height": 3,
+    "thickness": 0.2,
+    "doorHeight": 2.15,
+    "elevationView": "interior",
+    "floorThickness": 0.12,
+    "windowWidth": 1.2,
+    "windowHeight": 0.8,
+    "windowSill": 1,
+    "doorWidth": 0.95,
+    "southWindow": {
+      "min": [
+        4.8,
+        1,
+        0
+      ],
+      "max": [
+        6,
+        1.8,
+        0.2
+      ]
+    },
+    "southDoor": {
+      "min": [
+        2.05,
+        0,
+        0
+      ],
+      "max": [
+        3,
+        2.15,
+        0.2
+      ]
+    },
+    "eastWindow": {
+      "min": [
+        7.2,
+        1,
+        -4.8
+      ],
+      "max": [
+        7.4,
+        1.8,
+        -3.6
+      ]
+    },
+    "floorArea": 43.2,
+    "roomVolume": 129.6
+  },
+  "parts": [
+    {
+      "name": "floor_slab",
+      "group": "floor",
+      "material": "floor",
+      "position": [
+        3.6,
+        -0.06,
+        -3
+      ],
+      "size": [
+        7.6,
+        0.12,
+        6.4
+      ]
+    },
+    {
+      "name": "north_wall",
+      "group": "wall_north",
+      "material": "wall",
+      "position": [
+        3.6,
+        1.5,
+        -6.1
+      ],
+      "size": [
+        7.6,
+        3,
+        0.2
+      ]
+    },
+    {
+      "name": "west_wall",
+      "group": "wall_west",
+      "material": "wall",
+      "position": [
+        -0.1,
+        1.5,
+        -3
+      ],
+      "size": [
+        0.2,
+        3,
+        6
+      ]
+    },
+    {
+      "name": "south_pier_before_door",
+      "group": "wall_south",
+      "material": "wall",
+      "position": [
+        0.925,
+        1.5,
+        0.1
+      ],
+      "size": [
+        2.25,
+        3,
+        0.2
+      ]
+    },
+    {
+      "name": "south_door_lintel",
+      "group": "wall_south",
+      "material": "wall",
+      "position": [
+        2.525,
+        2.575,
+        0.1
+      ],
+      "size": [
+        0.95,
+        0.85,
+        0.2
+      ]
+    },
+    {
+      "name": "south_pier_before_window",
+      "group": "wall_south",
+      "material": "wall",
+      "position": [
+        3.9,
+        1.5,
+        0.1
+      ],
+      "size": [
+        1.8,
+        3,
+        0.2
+      ]
+    },
+    {
+      "name": "south_window_sill",
+      "group": "wall_south",
+      "material": "wall",
+      "position": [
+        5.4,
+        0.5,
+        0.1
+      ],
+      "size": [
+        1.2,
+        1,
+        0.2
+      ]
+    },
+    {
+      "name": "south_window_lintel",
+      "group": "wall_south",
+      "material": "wall",
+      "position": [
+        5.4,
+        2.4,
+        0.1
+      ],
+      "size": [
+        1.2,
+        1.2,
+        0.2
+      ]
+    },
+    {
+      "name": "south_end_pier",
+      "group": "wall_south",
+      "material": "wall",
+      "position": [
+        6.7,
+        1.5,
+        0.1
+      ],
+      "size": [
+        1.4,
+        3,
+        0.2
+      ]
+    },
+    {
+      "name": "east_south_pier",
+      "group": "wall_east",
+      "material": "wall",
+      "position": [
+        7.3,
+        1.5,
+        -1.8
+      ],
+      "size": [
+        0.2,
+        3,
+        3.6
+      ]
+    },
+    {
+      "name": "east_window_sill",
+      "group": "wall_east",
+      "material": "wall",
+      "position": [
+        7.3,
+        0.5,
+        -4.2
+      ],
+      "size": [
+        0.2,
+        1,
+        1.2
+      ]
+    },
+    {
+      "name": "east_window_lintel",
+      "group": "wall_east",
+      "material": "wall",
+      "position": [
+        7.3,
+        2.4,
+        -4.2
+      ],
+      "size": [
+        0.2,
+        1.2,
+        1.2
+      ]
+    },
+    {
+      "name": "east_north_pier",
+      "group": "wall_east",
+      "material": "wall",
+      "position": [
+        7.3,
+        1.5,
+        -5.4
+      ],
+      "size": [
+        0.2,
+        3,
+        1.2
+      ]
+    },
+    {
+      "name": "south_window_trim_left",
+      "group": "optional_frames",
+      "material": "frame",
+      "position": [
+        4.785,
+        1.4,
+        -0.009
+      ],
+      "size": [
+        0.03,
+        0.86,
+        0.018
+      ]
+    },
+    {
+      "name": "south_window_trim_right",
+      "group": "optional_frames",
+      "material": "frame",
+      "position": [
+        6.015,
+        1.4,
+        -0.009
+      ],
+      "size": [
+        0.03,
+        0.86,
+        0.018
+      ]
+    },
+    {
+      "name": "south_window_trim_bottom",
+      "group": "optional_frames",
+      "material": "frame",
+      "position": [
+        5.4,
+        0.985,
+        -0.009
+      ],
+      "size": [
+        1.2,
+        0.03,
+        0.018
+      ]
+    },
+    {
+      "name": "south_window_trim_top",
+      "group": "optional_frames",
+      "material": "frame",
+      "position": [
+        5.4,
+        1.815,
+        -0.009
+      ],
+      "size": [
+        1.2,
+        0.03,
+        0.018
+      ]
+    },
+    {
+      "name": "east_window_trim_south",
+      "group": "optional_frames",
+      "material": "frame",
+      "position": [
+        7.191,
+        1.4,
+        -3.585
+      ],
+      "size": [
+        0.018,
+        0.86,
+        0.03
+      ]
+    },
+    {
+      "name": "east_window_trim_north",
+      "group": "optional_frames",
+      "material": "frame",
+      "position": [
+        7.191,
+        1.4,
+        -4.815
+      ],
+      "size": [
+        0.018,
+        0.86,
+        0.03
+      ]
+    },
+    {
+      "name": "east_window_trim_bottom",
+      "group": "optional_frames",
+      "material": "frame",
+      "position": [
+        7.191,
+        0.985,
+        -4.2
+      ],
+      "size": [
+        0.018,
+        0.03,
+        1.2
+      ]
+    },
+    {
+      "name": "east_window_trim_top",
+      "group": "optional_frames",
+      "material": "frame",
+      "position": [
+        7.191,
+        1.815,
+        -4.2
+      ],
+      "size": [
+        0.018,
+        0.03,
+        1.2
+      ]
+    }
+  ],
+  "materials": {
+    "wall": {
+      "color": 15657697,
+      "roughness": 0.88,
+      "metalness": 0
+    },
+    "floor": {
+      "color": 14276042,
+      "roughness": 0.94,
+      "metalness": 0
+    },
+    "frame": {
+      "color": 6587793,
+      "roughness": 0.65,
+      "metalness": 0.06
+    }
+  },
+  "coordinates": {
+    "browserAndGLB": "+X east, +Y up, +Z south; metres",
+    "blenderAndOBJ": "+X east, +Y north, +Z up; metres",
+    "STL": "+X east, +Y north, +Z up; millimetres"
+  },
+  "assumptions": [
+    "All dimensions are inner clear dimensions.",
+    "Elevations are interpreted as interior views by default.",
+    "Door height is interpreted as 2.15 m; handwriting is ambiguous.",
+    "Wall thickness is assumed to be 0.20 m and extends outwards.",
+    "Floor slab thickness is an illustrative 0.12 m.",
+    "Window trim is schematic; openings retain their clear dimensions.",
+    "No ceiling, glass, door leaf, or hinge direction was specified."
+  ],
+  "southElevationChainMetres": [
+    1.2,
+    1.2,
+    1.8,
+    0.95,
+    2.05
+  ],
+  "source": "User-provided hand sketch, 2026-11-24",
+  "verification": {
+    "meshComponents": 21,
+    "closedUnionVertices": 614,
+    "closedUnionTriangles": 1236,
+    "closedUnionNonmanifoldEdges": 0,
+    "solidVolumeCubicMetres": 21.36875006118995,
+    "southChainSumMetres": 7.199999999999999,
+    "outerBoundsMetresYUp": [
+      [
+        -0.2,
+        -0.12,
+        -6.2
+      ],
+      [
+        7.4,
+        3,
+        0.2
+      ]
+    ],
+    "clearWindowAperturesMetres": [
+      1.2,
+      0.8
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+{"name":"room-blueprint-3d","private":true,"version":"1.0.0","type":"module","description":"Measured room reconstruction with interactive three-dimensional model and vector blueprints","scripts":{"serve":"python3 -m http.server 8080"}}
