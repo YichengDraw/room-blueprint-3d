@@ -153,7 +153,7 @@ def export():
     plan(doc)
     for side,o in [('south',(10500,3800)),('east',(20000,3800)),('north',(10500,-1800)),('west',(20000,-1800))]: elevation(doc,side,o)
     g=Drawing(doc);g.text(0,9000,'ROOM BLUEPRINT  |  1:1  |  ALL DIMENSIONS IN mm',400)
-    g.text(0,-2450,'7.20 x 6.00 x 3.00 m clear;  door height 2150 mm (assumed);  wall thickness 200 mm (assumed).',210)
+    g.text(0,-2450,'7.20 x 6.00 x 3.00 m clear;  door height 2105 mm (confirmed);  wall thickness 200 mm (assumed).',210)
     re=save(doc,'blueprint.dxf',(13000,3500),13000)
     result['blueprint.dxf']={'dimensions':len(re.modelspace().query('DIMENSION'))}
     # ACIS SAT solids are native 3DSOLID entities, individually editable.
