@@ -194,7 +194,7 @@ function applySettings(){
   }
   $('#validation-message').textContent='';
   params={...params,thickness:Math.round(thickness*1000)/1000,doorHeight:Math.round(doorHeight*1000)/1000,elevationView:$('#elevation-view').value};
-  $('#door-height-label').textContent=params.doorHeight.toFixed(2);
+  $('#door-height-label').textContent=params.doorHeight.toFixed(3);
   $('#orientation-note').textContent=params.elevationView==='interior'?'镜像布局：南窗靠东南角，南门靠西侧，东窗靠东北角。墙厚向外延伸，保持室内净尺寸。':'南窗靠西南角，南门靠东侧，东窗靠东南角。墙厚向外延伸，保持室内净尺寸。';
   const changed=Object.keys(DEFAULTS).some(k=>params[k]!==DEFAULTS[k]);$('#settings-state').textContent=changed?'已更新 · 导出将使用当前设置':'当前为默认方案';
   rebuildRoom();updateDrawing();
@@ -241,7 +241,7 @@ $('#toggle-rotate').addEventListener('click',()=>{autoRotate=!autoRotate;if(cont
 $('#fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('#model-panel').requestFullscreen();}catch{toast('此设备暂不支持全屏，可横屏放大查看。');}});
 $('#capture').addEventListener('click',()=>{if(!renderer){toast('此设备未启用三维显示，可下载蓝图或模型。');return;}renderer.render(scene,camera);renderer.domElement.toBlob(blob=>{if(blob){saveBlob(blob,'room-view.png');toast('当前视角已保存为 PNG');}});});
 $('#wall-thickness').addEventListener('change',applySettings);$('#door-height').addEventListener('change',applySettings);$('#elevation-view').addEventListener('change',applySettings);
-$('#reset-settings').addEventListener('click',()=>{$('#wall-thickness').value=DEFAULTS.thickness.toFixed(2);$('#door-height').value=DEFAULTS.doorHeight.toFixed(2);$('#elevation-view').value=DEFAULTS.elevationView;applySettings();toast('已恢复手稿默认方案');});
+$('#reset-settings').addEventListener('click',()=>{$('#wall-thickness').value=DEFAULTS.thickness.toFixed(2);$('#door-height').value=DEFAULTS.doorHeight.toFixed(3);$('#elevation-view').value=DEFAULTS.elevationView;applySettings();toast('已恢复手稿默认方案');});
 $('#blueprint-theme').addEventListener('click',()=>{drawingTheme=drawingTheme==='paper'?'blueprint':'paper';$('#blueprint-theme').textContent=drawingTheme==='paper'?'切换蓝底':'切换白底';updateDrawing();});
 $('#expand-drawing').addEventListener('click',()=>window.open(blueprintUrl,'_blank','noopener'));
 $('#download-svg').addEventListener('click',()=>{saveBlob(blueprintSVG(params,activeDrawing,drawingTheme),`blueprint-${activeDrawing}-current.svg`,'image/svg+xml;charset=utf-8');toast('当前图纸已导出为 SVG');});

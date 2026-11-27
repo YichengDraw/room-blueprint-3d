@@ -8,7 +8,7 @@ export const DEFAULTS = Object.freeze({
   depth: 6,
   height: 3,
   thickness: 0.2,
-  doorHeight: 2.15,
+  doorHeight: 2.105,
   elevationView: 'exterior',
 });
 
@@ -32,7 +32,7 @@ function canonicalSpec(input = DEFAULTS) {
   if (!['interior', 'exterior'].includes(p.elevationView)) throw new Error('Invalid elevationView');
   const interior = p.elevationView === 'interior';
   const southWindowX = interior ? p.width - 2.4 : 1.2;
-  const southDoorX = interior ? p.width - 5.15 : 4.2;
+  const southDoorX = interior ? p.width - 5.105 : 4.2;
   const eastWindowZ = interior ? p.depth - 2.4 : 1.2;
   return {
     ...p,
@@ -40,9 +40,9 @@ function canonicalSpec(input = DEFAULTS) {
     windowWidth: 1.2,
     windowHeight: 0.8,
     windowSill: 1,
-    doorWidth: 0.95,
+    doorWidth: 0.905,
     southWindow: { min: [clean(southWindowX), 1, -p.thickness], max: [clean(southWindowX + 1.2), 1.8, 0] },
-    southDoor: { min: [clean(southDoorX), 0, -p.thickness], max: [clean(southDoorX + 0.95), p.doorHeight, 0] },
+    southDoor: { min: [clean(southDoorX), 0, -p.thickness], max: [clean(southDoorX + 0.905), p.doorHeight, 0] },
     eastWindow: { min: [p.width, 1, clean(eastWindowZ)], max: [p.width + p.thickness, 1.8, clean(eastWindowZ + 1.2)] },
     floorArea: clean(p.width * p.depth),
     roomVolume: clean(p.width * p.depth * p.height),
@@ -117,7 +117,7 @@ export function buildRoom(THREE, input = DEFAULTS) {
     axes: '+X east, +Y up, +Z south',
     origin: 'Inner southwest floor corner',
     parameters: { ...DEFAULTS, ...input },
-    assumptions: ['Inner clear dimensions', 'Door height interpreted as 2.15 m by default', 'Wall thickness assumed 0.20 m by default', 'No roof or door leaf; window trim is schematic'],
+    assumptions: ['Inner clear dimensions', 'Door width 0.905 m and height 2.105 m confirmed by user on 2026-11-27', 'Wall thickness assumed 0.20 m by default', 'No roof or door leaf; window trim is schematic'],
   };
   const materials = {};
   for (const [key, config] of Object.entries(MATERIALS)) {
