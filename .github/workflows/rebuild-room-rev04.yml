@@ -1,0 +1,28 @@
+name: Rebuild corrected room exports
+on:
+  push:
+    branches: [room-dimensions-rev04]
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install export dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender inkscape poppler-utils fonts-noto-cjk python3-venv
+          python3 -m venv .export-venv
+          .export-venv/bin/pip install ezdxf==1.4.2 Pillow
+      - name: Update geometry and export files
+        run: |
+          .export-venv/bin/python scripts/rebuild_rev04.py
+      - name: Save validated exports to revision branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add model.js blueprint.js main.js index.html README.md scripts/ downloads/ assets/preview.webp
+          git commit -m "Rebuild corrected 905 x 2105 mm door and all exports"
+          git push origin HEAD:room-dimensions-rev04
