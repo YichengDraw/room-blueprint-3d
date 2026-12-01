@@ -26,7 +26,7 @@ function canonicalSpec(input = DEFAULTS) {
     p[key] = Number(p[key]);
     if (!Number.isFinite(p[key]) || p[key] <= 0) throw new Error(`Invalid ${key}`);
   }
-  if (p.width < 5.4 || p.depth < 2.6 || p.height < 1.9 || p.doorHeight >= p.height) {
+  if (p.width < 5.4 || p.depth < 2.6 || p.height < 2.03 || p.doorHeight >= p.height) {
     throw new Error('Dimensions cannot contain the specified openings.');
   }
   if (!['interior', 'exterior'].includes(p.elevationView)) throw new Error('Invalid elevationView');
@@ -38,12 +38,12 @@ function canonicalSpec(input = DEFAULTS) {
     ...p,
     floorThickness: 0.12,
     windowWidth: 1.2,
-    windowHeight: 0.8,
+    windowHeight: 1.0,
     windowSill: 1,
     doorWidth: 0.905,
-    southWindow: { min: [clean(southWindowX), 1, -p.thickness], max: [clean(southWindowX + 1.2), 1.8, 0] },
+    southWindow: { min: [clean(southWindowX), 1, -p.thickness], max: [clean(southWindowX + 1.2), 2.0, 0] },
     southDoor: { min: [clean(southDoorX), 0, -p.thickness], max: [clean(southDoorX + 0.905), p.doorHeight, 0] },
-    eastWindow: { min: [p.width, 1, clean(eastWindowZ)], max: [p.width + p.thickness, 1.8, clean(eastWindowZ + 1.2)] },
+    eastWindow: { min: [p.width, 1, clean(eastWindowZ)], max: [p.width + p.thickness, 2.0, clean(eastWindowZ + 1.2)] },
     floorArea: clean(p.width * p.depth),
     roomVolume: clean(p.width * p.depth * p.height),
   };
@@ -76,7 +76,7 @@ export function modelParts(input = DEFAULTS) {
 
   // Each opening is a genuine absence of wall geometry, not an overlaid decal.
   const southOpenings = [
-    { name: 'window', from: p.southWindow.min[0], to: p.southWindow.max[0], bottom: 1, top: 1.8 },
+    { name: 'window', from: p.southWindow.min[0], to: p.southWindow.max[0], bottom: 1, top: 2.0 },
     { name: 'door', from: p.southDoor.min[0], to: p.southDoor.max[0], bottom: 0, top: p.doorHeight },
   ].sort((a, b) => a.from - b.from);
   let lastX = -t;
@@ -91,20 +91,20 @@ export function modelParts(input = DEFAULTS) {
   const z0 = p.eastWindow.min[2], z1 = p.eastWindow.max[2];
   box('east_south_pier', [w, 0, 0], [w + t, h, z0], 'wall', 'wall_east');
   box('east_window_sill', [w, 0, z0], [w + t, 1, z1], 'wall', 'wall_east');
-  box('east_window_lintel', [w, 1.8, z0], [w + t, h, z1], 'wall', 'wall_east');
+  box('east_window_lintel', [w, 2.0, z0], [w + t, h, z1], 'wall', 'wall_east');
   box('east_north_pier', [w, 0, z1], [w + t, h, d], 'wall', 'wall_east');
 
   // Schematic trim surrounds the opening; it never reduces the clear aperture.
   const f = 0.03, protrusion = 0.018;
   const x0 = p.southWindow.min[0], x1 = p.southWindow.max[0];
-  box('south_window_trim_left', [x0 - f, 1 - f, 0], [x0, 1.8 + f, protrusion], 'frame', 'optional_frames');
-  box('south_window_trim_right', [x1, 1 - f, 0], [x1 + f, 1.8 + f, protrusion], 'frame', 'optional_frames');
+  box('south_window_trim_left', [x0 - f, 1 - f, 0], [x0, 2.0 + f, protrusion], 'frame', 'optional_frames');
+  box('south_window_trim_right', [x1, 1 - f, 0], [x1 + f, 2.0 + f, protrusion], 'frame', 'optional_frames');
   box('south_window_trim_bottom', [x0, 1 - f, 0], [x1, 1, protrusion], 'frame', 'optional_frames');
-  box('south_window_trim_top', [x0, 1.8, 0], [x1, 1.8 + f, protrusion], 'frame', 'optional_frames');
-  box('east_window_trim_south', [w - protrusion, 1 - f, z0 - f], [w, 1.8 + f, z0], 'frame', 'optional_frames');
-  box('east_window_trim_north', [w - protrusion, 1 - f, z1], [w, 1.8 + f, z1 + f], 'frame', 'optional_frames');
+  box('south_window_trim_top', [x0, 2.0, 0], [x1, 2.0 + f, protrusion], 'frame', 'optional_frames');
+  box('east_window_trim_south', [w - protrusion, 1 - f, z0 - f], [w, 2.0 + f, z0], 'frame', 'optional_frames');
+  box('east_window_trim_north', [w - protrusion, 1 - f, z1], [w, 2.0 + f, z1 + f], 'frame', 'optional_frames');
   box('east_window_trim_bottom', [w - protrusion, 1 - f, z0], [w, 1, z1], 'frame', 'optional_frames');
-  box('east_window_trim_top', [w - protrusion, 1.8, z0], [w, 1.8 + f, z1], 'frame', 'optional_frames');
+  box('east_window_trim_top', [w - protrusion, 2.0, z0], [w, 2.0 + f, z1], 'frame', 'optional_frames');
   return parts.map(part => ({ ...part, position: [part.position[0], part.position[1], clean(-part.position[2])] }));
 }
 

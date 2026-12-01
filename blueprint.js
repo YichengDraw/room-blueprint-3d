@@ -77,10 +77,10 @@ export function blueprintSVG(input = {}, view = 'all', theme = 'paper') {
     add(dimH(x,x+w,y,y-32,`${f(len)} m`,large?21:18));
     add(dimV(y,y+h,x,x-40,`${f(p.height)} m`,large?20:17));
     if(hasWindow){
-      const wx=x+1.2*s,wy=y+(p.height-1.8)*s,ww=1.2*s,wh=.8*s;
+      const wx=x+1.2*s,wy=y+(p.height-2.0)*s,ww=1.2*s,wh=1.0*s;
       add(rect(wx,wy,ww,wh,`fill="${c.window}" stroke="${c.accent}" stroke-width="2"`));
       add(line(wx+5,wy+wh-5,wx+ww-5,wy+5,`stroke="${c.accent}" stroke-width=".8" opacity=".4"`));
-      add(dimV(wy,wy+wh,wx,wx-20,'0.80',fs));
+      add(dimV(wy,wy+wh,wx,wx-20,'1.00',fs));
       add(dimV(wy+wh,y+h,wx,wx-20,'1.00',fs));
       if(large){
         add(text(wx+ww/2,wy+wh/2+6,'窗洞',18,`text-anchor="middle" fill="${c.accent}"`));
@@ -136,7 +136,7 @@ export function blueprintSVG(input = {}, view = 'all', theme = 'paper') {
     add(text(80,1063,'01  根据原手绘图整理；7.20 × 6.00 m 暂按室内净尺寸理解。',16));
     add(text(80,1098,`02  门高确认值 ${f(p.doorHeight)} m；墙厚暂设 ${f(p.thickness)} m，可在网站调整。`,16));
     add(text(80,1133,`03  默认按已确认的室外正视布局；当前为${inside?'镜像布局（室内正视）':'已确认布局（室外正视）'}。`,16));
-    add(text(80,1168,'04  两窗均为 1.20 × 0.80 m，窗台高 1.00 m；门宽 0.905 m。',16));
+    add(text(80,1168,'04  两窗均为 1.20 × 1.00 m，窗台高 1.00 m；门宽 0.905 m。',16));
     add(text(1150,1030,'尺寸校核',17,`font-weight="650" fill="${c.accent}"`));
     add(text(1150,1065,'南墙：1.20 + 1.20 + 1.80 + 0.905 + 2.095',15));
     add(text(1150,1100,'= 7.20 m',25,'font-weight="500"'));

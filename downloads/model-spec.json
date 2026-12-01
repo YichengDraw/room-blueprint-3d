@@ -16,7 +16,7 @@
     "elevationView": "exterior",
     "floorThickness": 0.12,
     "windowWidth": 1.2,
-    "windowHeight": 0.8,
+    "windowHeight": 1,
     "windowSill": 1,
     "doorWidth": 0.905,
     "southWindow": {
@@ -27,7 +27,7 @@
       ],
       "max": [
         2.4,
-        1.8,
+        2,
         0.2
       ]
     },
@@ -51,7 +51,7 @@
       ],
       "max": [
         7.4,
-        1.8,
+        2,
         -1.2
       ]
     },
@@ -140,12 +140,12 @@
       "material": "wall",
       "position": [
         1.8,
-        2.4,
+        2.5,
         0.1
       ],
       "size": [
         1.2,
-        1.2,
+        1,
         0.2
       ]
     },
@@ -230,12 +230,12 @@
       "material": "wall",
       "position": [
         7.3,
-        2.4,
+        2.5,
         -1.8
       ],
       "size": [
         0.2,
-        1.2,
+        1,
         1.2
       ]
     },
@@ -260,12 +260,12 @@
       "material": "frame",
       "position": [
         1.185,
-        1.4,
+        1.5,
         -0.009
       ],
       "size": [
         0.03,
-        0.86,
+        1.06,
         0.018
       ]
     },
@@ -275,12 +275,12 @@
       "material": "frame",
       "position": [
         2.415,
-        1.4,
+        1.5,
         -0.009
       ],
       "size": [
         0.03,
-        0.86,
+        1.06,
         0.018
       ]
     },
@@ -305,7 +305,7 @@
       "material": "frame",
       "position": [
         1.8,
-        1.815,
+        2.015,
         -0.009
       ],
       "size": [
@@ -320,12 +320,12 @@
       "material": "frame",
       "position": [
         7.191,
-        1.4,
+        1.5,
         -1.185
       ],
       "size": [
         0.018,
-        0.86,
+        1.06,
         0.03
       ]
     },
@@ -335,12 +335,12 @@
       "material": "frame",
       "position": [
         7.191,
-        1.4,
+        1.5,
         -2.415
       ],
       "size": [
         0.018,
-        0.86,
+        1.06,
         0.03
       ]
     },
@@ -365,7 +365,7 @@
       "material": "frame",
       "position": [
         7.191,
-        1.815,
+        2.015,
         -1.8
       ],
       "size": [
@@ -419,7 +419,7 @@
     "closedUnionVertices": 614,
     "closedUnionTriangles": 1236,
     "closedUnionNonmanifoldEdges": 0,
-    "solidVolumeCubicMetres": 21.39624500844179,
+    "solidVolumeCubicMetres": 21.300676903280394,
     "southChainSumMetres": 7.2,
     "outerBoundsMetresYUp": [
       [
@@ -435,7 +435,7 @@
     ],
     "clearWindowAperturesMetres": [
       1.2,
-      0.8
+      1
     ]
   }
 }

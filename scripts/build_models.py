@@ -185,7 +185,7 @@ def build_in_blender():
         'solidVolumeCubicMetres': volume,
         'southChainSumMetres': sum(spec['southElevationChainMetres']),
         'outerBoundsMetresYUp': [[-.2,-.12,-6.2],[7.4,3,.2]],
-        'clearWindowAperturesMetres': [1.2,.8],
+        'clearWindowAperturesMetres': [spec['dimensions']['windowWidth'],spec['dimensions']['windowHeight']],
     }
     (OUT / 'model-spec.json').write_text(json.dumps(spec, ensure_ascii=False, indent=2)+'\n')
     print('MODEL_EXPORT_VERIFICATION ' + json.dumps(spec['verification']))
