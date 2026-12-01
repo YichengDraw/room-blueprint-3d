@@ -4,7 +4,7 @@
     "depth": 6,
     "height": 3,
     "thickness": 0.2,
-    "doorHeight": 2.105,
+    "doorHeight": 2,
     "elevationView": "exterior"
   },
   "dimensions": {
@@ -12,13 +12,13 @@
     "depth": 6,
     "height": 3,
     "thickness": 0.2,
-    "doorHeight": 2.105,
+    "doorHeight": 2,
     "elevationView": "exterior",
     "floorThickness": 0.12,
     "windowWidth": 1.2,
     "windowHeight": 1,
     "windowSill": 1,
-    "doorWidth": 0.905,
+    "doorWidth": 1,
     "southWindow": {
       "min": [
         1.2,
@@ -38,8 +38,8 @@
         0
       ],
       "max": [
-        5.105,
-        2.105,
+        5.2,
+        2,
         0.2
       ]
     },
@@ -169,13 +169,13 @@
       "group": "wall_south",
       "material": "wall",
       "position": [
-        4.6525,
-        2.5525,
+        4.7,
+        2.5,
         0.1
       ],
       "size": [
-        0.905,
-        0.895,
+        1,
+        1,
         0.2
       ]
     },
@@ -184,12 +184,12 @@
       "group": "wall_south",
       "material": "wall",
       "position": [
-        6.2525,
+        6.3,
         1.5,
         0.1
       ],
       "size": [
-        2.295,
+        2.2,
         3,
         0.2
       ]
@@ -400,7 +400,7 @@
   "assumptions": [
     "All dimensions are inner clear dimensions.",
     "Exterior elevation layout confirmed by the user: south window west, south door east, east window south.",
-    "Door width 0.905 m and height 2.105 m confirmed by user.",
+    "Door width 1.00 m and height 2.00 m confirmed by user.",
     "Wall thickness is assumed to be 0.20 m and extends outwards.",
     "Floor slab thickness is an illustrative 0.12 m.",
     "Window trim is schematic; openings retain their clear dimensions.",
@@ -410,16 +410,16 @@
     1.2,
     1.2,
     1.8,
-    0.905,
-    2.095
+    1,
+    2
   ],
   "source": "User-provided hand sketch, 2026-11-24",
   "verification": {
     "meshComponents": 21,
-    "closedUnionVertices": 614,
-    "closedUnionTriangles": 1236,
+    "closedUnionVertices": 550,
+    "closedUnionTriangles": 1108,
     "closedUnionNonmanifoldEdges": 0,
-    "solidVolumeCubicMetres": 21.300676903280394,
+    "solidVolumeCubicMetres": 21.281681994778964,
     "southChainSumMetres": 7.2,
     "outerBoundsMetresYUp": [
       [
@@ -436,6 +436,10 @@
     "clearWindowAperturesMetres": [
       1.2,
       1
+    ],
+    "clearDoorApertureMetres": [
+      1,
+      2
     ]
   }
 }

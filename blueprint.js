@@ -1,6 +1,6 @@
 /** Dimensioned architectural drawings. All geometry uses metres. */
 export function blueprintSVG(input = {}, view = 'all', theme = 'paper') {
-  const p = { width: 7.2, depth: 6, height: 3, thickness: 0.2, doorHeight: 2.105, elevationView: 'exterior', ...input };
+  const p = { width: 7.2, depth: 6, height: 3, thickness: 0.2, doorHeight: 2.0, elevationView: 'exterior', ...input };
   for (const k of ['width','depth','height','thickness','doorHeight']) p[k] = Number(p[k]);
   const inside = p.elevationView !== 'exterior';
   const blue = theme === 'blueprint' || theme === 'blue';
@@ -29,7 +29,7 @@ export function blueprintSVG(input = {}, view = 'all', theme = 'paper') {
   const rule=(x,y,w)=>add(line(x,y,x+w,y,`stroke="${c.soft}" stroke-width="1"`));
   const drawPlan=(x,y,s,compact=false)=>{
     const w=p.width*s,d=p.depth*s,t=p.thickness*s;
-    const southWin=inside?p.width-2.4:1.2, southDoor=inside?p.width-5.105:4.2;
+    const southWin=inside?p.width-2.4:1.2, southDoor=inside?p.width-5.2:4.2;
     const eastWinTop=inside?1.2:p.depth-2.4;
     add(`<g aria-label="房间平面图，北上东右">`);
     // All wall thickness extends outside the stated clear internal dimensions.
@@ -43,22 +43,22 @@ export function blueprintSVG(input = {}, view = 'all', theme = 'paper') {
     add(rect(x+w-1,y+eastWinTop*s,t+2,1.2*s,`fill="${c.bg}" stroke="none"`));
     add(rect(x+w+2,y+eastWinTop*s,Math.max(t-4,2),1.2*s,`fill="${c.window}" stroke="${c.accent}" stroke-width="1.4"`));
     add(line(x+w+t*.5,y+eastWinTop*s,x+w+t*.5,y+(eastWinTop+1.2)*s,`stroke="${c.accent}" stroke-width="1"`));
-    add(rect(x+southDoor*s,y+d-1,.905*s,t+2,`fill="${c.bg}" stroke="none"`));
+    add(rect(x+southDoor*s,y+d-1,1.0*s,t+2,`fill="${c.bg}" stroke="none"`));
     add(line(x+southDoor*s,y+d,x+southDoor*s,y+d+t,`stroke="${c.ink}" stroke-width="2"`));
-    add(line(x+(southDoor+.905)*s,y+d,x+(southDoor+.905)*s,y+d+t,`stroke="${c.ink}" stroke-width="2"`));
-    add(line(x+southDoor*s,y+d+t*.5,x+(southDoor+.905)*s,y+d+t*.5,`stroke="${c.soft}" stroke-width="1" stroke-dasharray="5 5"`));
+    add(line(x+(southDoor+1.0)*s,y+d,x+(southDoor+1.0)*s,y+d+t,`stroke="${c.ink}" stroke-width="2"`));
+    add(line(x+southDoor*s,y+d+t*.5,x+(southDoor+1.0)*s,y+d+t*.5,`stroke="${c.soft}" stroke-width="1" stroke-dasharray="5 5"`));
     add(text(x+w/2,y+d*.45,`${f(p.width*p.depth)} m²`,compact?34:40,'text-anchor="middle" font-weight="500"'));
     add(text(x+w/2,y+d*.45+33,'室内净面积',16,`text-anchor="middle" fill="${c.dim}"`));
     add(text(x+w/2,y+d*.45+61,`净高 ${f(p.height)} m`,15,`text-anchor="middle" fill="${c.dim}"`));
     add(text(x+(southWin+.6)*s,y+d-18,'南窗',15,`text-anchor="middle" fill="${c.accent}"`));
-    add(text(x+(southDoor+.4525)*s,y+d-18,'门洞',15,'text-anchor="middle"'));
+    add(text(x+(southDoor+.5)*s,y+d-18,'门洞',15,'text-anchor="middle"'));
     add(text(x+w-18,y+(eastWinTop+.6)*s+5,'东窗',15,`text-anchor="end" fill="${c.accent}"`));
     add(text(x+w/2,y+27,'北墙',15,`text-anchor="middle" fill="${c.dim}"`));
     add(text(x+22,y+d/2+55,'西墙',15,`fill="${c.dim}"`));
     add(dimH(x,x+w,y-t,y-54,`${f(p.width)} m`,18));
     add(dimV(y,y+d,x-t,x-59,`${f(p.depth)} m`,18));
     // South chain follows the actual north-up plan, so it mirrors the south elevation in the indoor-view convention.
-    const segments=inside?[2.095,.905,1.8,1.2,1.2]:[1.2,1.2,1.8,.905,p.width-5.105];
+    const segments=inside?[p.width-5.2,1.0,1.8,1.2,1.2]:[1.2,1.2,1.8,1.0,p.width-5.2];
     let px=x;
     for(const a of segments){add(dimH(px,px+a*s,y+d+t,y+d+57,f(a),compact?14:15));px+=a*s;}
     const eastSegments=inside?[1.2,1.2,p.depth-2.4]:[p.depth-2.4,1.2,1.2];
@@ -86,14 +86,14 @@ export function blueprintSVG(input = {}, view = 'all', theme = 'paper') {
         add(text(wx+ww/2,wy+wh/2+6,'窗洞',18,`text-anchor="middle" fill="${c.accent}"`));
         add(dimH(wx,wx+ww,wy,wy-22,'1.20',16));
       }
-      const chain=kind==='south'?[1.2,1.2,1.8,.905,len-5.105]:[1.2,1.2,len-2.4];
+      const chain=kind==='south'?[1.2,1.2,1.8,1.0,len-5.2]:[1.2,1.2,len-2.4];
       let pos=x;
       for(const seg of chain){add(dimH(pos,pos+seg*s,y+h,y+h+(large?54:46),f(seg),fs));pos+=seg*s;}
     }else{
       add(text(x+w/2,y+h/2+6,'无门窗',large?23:18,`fill="${c.soft}" text-anchor="middle"`));
     }
     if(kind==='south'){
-      const dx=x+4.2*s,dh=p.doorHeight*s,dy=y+h-dh,dw=.905*s;
+      const dx=x+4.2*s,dh=p.doorHeight*s,dy=y+h-dh,dw=1.0*s;
       add(rect(dx,dy,dw,dh,`fill="${c.bg}" stroke="${c.ink}" stroke-width="2"`));
       add(line(dx+2,y+h,dx+dw-2,y+h,`stroke="${c.bg}" stroke-width="4"`));
       add(dimV(dy,y+h,dx+dw,dx+dw+26,`${f(p.doorHeight)}`,fs));
@@ -136,9 +136,9 @@ export function blueprintSVG(input = {}, view = 'all', theme = 'paper') {
     add(text(80,1063,'01  根据原手绘图整理；7.20 × 6.00 m 暂按室内净尺寸理解。',16));
     add(text(80,1098,`02  门高确认值 ${f(p.doorHeight)} m；墙厚暂设 ${f(p.thickness)} m，可在网站调整。`,16));
     add(text(80,1133,`03  默认按已确认的室外正视布局；当前为${inside?'镜像布局（室内正视）':'已确认布局（室外正视）'}。`,16));
-    add(text(80,1168,'04  两窗均为 1.20 × 1.00 m，窗台高 1.00 m；门宽 0.905 m。',16));
+    add(text(80,1168,'04  两窗均为 1.20 × 1.00 m，窗台高 1.00 m；门宽 1.00 m。',16));
     add(text(1150,1030,'尺寸校核',17,`font-weight="650" fill="${c.accent}"`));
-    add(text(1150,1065,'南墙：1.20 + 1.20 + 1.80 + 0.905 + 2.095',15));
+    add(text(1150,1065,'南墙：1.20 + 1.20 + 1.80 + 1.00 + 2.00',15));
     add(text(1150,1100,'= 7.20 m',25,'font-weight="500"'));
     add(text(1150,1145,`室内面积 ${f(p.width*p.depth)} m²  ·  室内容积 ${f(p.width*p.depth*p.height)} m³`,16));
     add(text(80,1224,'依据用户提供手绘图复原  /  无测绘补充数据',13,`fill="${c.dim}"`));

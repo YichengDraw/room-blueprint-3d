@@ -29,8 +29,8 @@ console.log(JSON.stringify({
   parts: m.modelParts(m.DEFAULTS),
   materials: m.MATERIALS,
   coordinates: {browserAndGLB: '+X east, +Y up, +Z south; metres', blenderAndOBJ: '+X east, +Y north, +Z up; metres', STL: '+X east, +Y north, +Z up; millimetres'},
-  assumptions: ['All dimensions are inner clear dimensions.', 'Exterior elevation layout confirmed by the user: south window west, south door east, east window south.', 'Door width 0.905 m and height 2.105 m confirmed by user.', 'Wall thickness is assumed to be 0.20 m and extends outwards.', 'Floor slab thickness is an illustrative 0.12 m.', 'Window trim is schematic; openings retain their clear dimensions.', 'No ceiling, glass, door leaf, or hinge direction was specified.'],
-  southElevationChainMetres: [1.2, 1.2, 1.8, 0.905, 2.095],
+  assumptions: ['All dimensions are inner clear dimensions.', 'Exterior elevation layout confirmed by the user: south window west, south door east, east window south.', 'Door width 1.00 m and height 2.00 m confirmed by user.', 'Wall thickness is assumed to be 0.20 m and extends outwards.', 'Floor slab thickness is an illustrative 0.12 m.', 'Window trim is schematic; openings retain their clear dimensions.', 'No ceiling, glass, door leaf, or hinge direction was specified.'],
+  southElevationChainMetres: [1.2, 1.2, 1.8, 1.0, 2.0],
   source: 'User-provided hand sketch, 2026-11-24'
 }, null, 2));
 """
@@ -186,6 +186,7 @@ def build_in_blender():
         'southChainSumMetres': sum(spec['southElevationChainMetres']),
         'outerBoundsMetresYUp': [[-.2,-.12,-6.2],[7.4,3,.2]],
         'clearWindowAperturesMetres': [spec['dimensions']['windowWidth'],spec['dimensions']['windowHeight']],
+        'clearDoorApertureMetres': [spec['dimensions']['doorWidth'],spec['dimensions']['doorHeight']],
     }
     (OUT / 'model-spec.json').write_text(json.dumps(spec, ensure_ascii=False, indent=2)+'\n')
     print('MODEL_EXPORT_VERIFICATION ' + json.dumps(spec['verification']))
